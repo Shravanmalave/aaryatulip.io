@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aarya 🌷</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at 50% 50%, #5a263f 0%, #2b1528 35%, #100c18 70%, #07070d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .scene {
+      width: min(1000px, 100%);
+      height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 7vh;
+    }
+
+    .title {
+      position: absolute;
+      top: 8%;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+      animation: titleIn 2s ease forwards;
+    }
+
+    .title h1 {
+      font-size: clamp(30px, 5vw, 62px);
+      font-weight: 800;
+      text-shadow: 0 0 15px #ff4d9b, 0 0 35px #ff1976;
+    }
+
+    .title p {
+      margin-top: 12px;
+      font-size: clamp(15px, 2vw, 21px);
+      color: #ffd2e5;
+    }
+
+    /* Small sorry message in middle */
+    .sorry-message {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      text-align: center;
+      font-size: clamp(15px, 2vw, 22px);
+      font-weight: 600;
+      color: #ffd4e7;
+      background: rgba(30, 10, 25, 0.35);
+      border: 1px solid rgba(255, 130, 190, 0.35);
+      padding: 10px 18px;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 20px rgba(255, 70, 150, 0.35);
+      text-shadow: 0 0 10px #ff4d9b;
+      animation: sorryPop 2s ease forwards, glow 2s infinite alternate;
+      white-space: nowrap;
+    }
+
+    .garden {
+      position: relative;
+      width: 780px;
+      height: 620px;
+      max-width: 100%;
+    }
+
+    .tulip {
+      position: absolute;
+      bottom: 0;
+      width: 120px;
+      height: 520px;
+      transform-origin: bottom center;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    .tulip:nth-child(1) { left: 6%; transform: scale(.78); animation-delay: .2s; }
+    .tulip:nth-child(2) { left: 20%; transform: scale(.58); animation-delay: 1.1s; }
+    .tulip:nth-child(3) { left: 32%; transform: scale(1.1); animation-delay: .5s; }
+    .tulip:nth-child(4) { left: 47%; transform: scale(.72); animation-delay: 1.5s; }
+    .tulip:nth-child(5) { left: 61%; transform: scale(.93); animation-delay: .8s; }
+    .tulip:nth-child(6) { left: 76%; transform: scale(.66); animation-delay: 1.8s; }
+
+    .stem {
+      position: absolute;
+      width: 8px;
+      height: 330px;
+      background: linear-gradient(to right, #547d5f, #b2e1a4, #4e7456);
+      border-radius: 50px;
+      bottom: 20px;
+      left: 56px;
+      box-shadow: 0 0 10px rgba(144, 255, 160, .25);
+    }
+
+    .flower {
+      position: absolute;
+      width: 92px;
+      height: 105px;
+      top: 75px;
+      left: 14px;
+      filter: drop-shadow(0 0 15px rgba(255, 34, 131, .65));
+      animation: bloom 3s ease-in-out infinite alternate;
+    }
+
+    .petal {
+      position: absolute;
+      background: linear-gradient(145deg, #ff9bc6, #ff267c 55%, #b90053);
+      border-radius: 55% 55% 45% 45%;
+      box-shadow: inset 0 8px 12px rgba(255,255,255,.35);
+    }
+
+    .petal.left {
+      width: 50px;
+      height: 85px;
+      left: 6px;
+      top: 12px;
+      transform: rotate(-22deg);
+    }
+
+    .petal.right {
+      width: 50px;
+      height: 85px;
+      right: 5px;
+      top: 12px;
+      transform: rotate(22deg);
+    }
+
+    .petal.center {
+      width: 55px;
+      height: 92px;
+      left: 19px;
+      top: 0;
+      z-index: 3;
+      border-radius: 50% 50% 42% 42%;
+      background: linear-gradient(145deg, #ffc1dc, #ff3989 55%, #c60058);
+    }
+
+    .petal.base {
+      width: 72px;
+      height: 55px;
+      left: 10px;
+      bottom: 0;
+      z-index: 4;
+      border-radius: 0 0 50% 50%;
+      background: linear-gradient(to bottom, #f9277a, #a70046);
+    }
+
+    .leaf {
+      position: absolute;
+      width: 70px;
+      height: 28px;
+      background: linear-gradient(145deg, #a5c99d, #4f805d);
+      border-radius: 100% 0 100% 0;
+    }
+
+    .leaf.left {
+      left: -4px;
+      bottom: 135px;
+      transform: rotate(-34deg);
+    }
+
+    .leaf.right {
+      right: -3px;
+      bottom: 95px;
+      transform: rotate(38deg) scaleX(-1);
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: #ffd5eb;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 3px #ff83ba;
+      animation: sparkle 3s linear infinite;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff5b9f;
+      font-size: 22px;
+      opacity: .7;
+      animation: floatHeart 7s linear infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { rotate: -2deg; }
+      50% { rotate: 3deg; }
+    }
+
+    @keyframes bloom {
+      from { transform: scale(.96); }
+      to { transform: scale(1.06); }
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(0); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-180px) scale(1.4); opacity: 0; }
+    }
+
+    @keyframes titleIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sorryPop {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.7);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 12px rgba(255, 70, 150, 0.25); }
+      to { box-shadow: 0 0 28px rgba(255, 70, 150, 0.75); }
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) scale(.6); opacity: 0; }
+      20% { opacity: .8; }
+      100% { transform: translateY(-20vh) scale(1.4); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .garden {
+        transform: scale(.68);
+        transform-origin: bottom center;
+        margin-bottom: -85px;
+      }
+
+      .title {
+        top: 6%;
+        padding: 0 15px;
+      }
+
+      .sorry-message {
+        top: 48%;
+        font-size: 15px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="scene">
+
+    <div class="title">
+      <h1>For My Beautiful Aarya 🌷</h1>
+      <p>These tulips are blooming only for you.</p>
+    </div>
+
+    <div class="sorry-message">
+      Sorry Baby Aarya… 🌷
+    </div>
+
+    <div class="garden">
+
+      <div class="tulip">
+        <div class="flower">
+          <div class="petal left"></div><div class="petal right"></div>
+          <div class="petal center"></div><div class="petal base"></div>
+        </div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+      </div>
+
+      <div class="tulip">
+        <div class="flower">
+          <div class="petal left"></div><div class="petal right"></div>
+          <div class="petal center"></div><div class="petal base"></div>
+        </div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+      </div>
+
+      <div class="tulip">
+        <div class="flower">
+          <div class="petal left"></div><div class="petal right"></div>
+          <div class="petal center"></div><div class="petal base"></div>
+        </div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+      </div>
+
+      <div class="tulip">
+        <div class="flower">
+          <div class="petal left"></div><div class="petal right"></div>
+          <div class="petal center"></div><div class="petal base"></div>
+        </div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+      </div>
+
+      <div class="tulip">
+        <div class="flower">
+          <div class="petal left"></div><div class="petal right"></div>
+          <div class="petal center"></div><div class="petal base"></div>
+        </div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+      </div>
+
+      <div class="tulip">
+        <div class="flower">
+          <div class="petal left"></div><div class="petal right"></div>
+          <div class="petal center"></div><div class="petal base"></div>
+        </div>
+        <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    for (let i = 0; i < 55; i++) {
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = (45 + Math.random() * 50) + "vh";
+      sparkle.style.animationDelay = Math.random() * 4 + "s";
+      sparkle.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(sparkle);
+    }
+
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "♥";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = Math.random() * 7 + "s";
+      heart.style.fontSize = (15 + Math.random() * 25) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
